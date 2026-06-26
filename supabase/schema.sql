@@ -92,7 +92,7 @@ create trigger on_auth_user_created
 
 -- Keep updated_at fresh on profile changes.
 create or replace function public.touch_updated_at()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql set search_path = '' as $$
 begin
   new.updated_at = now();
   return new;
@@ -103,3 +103,8 @@ drop trigger if exists profiles_touch_updated on public.profiles;
 create trigger profiles_touch_updated
   before update on public.profiles
   for each row execute function public.touch_updated_at();
+
+-- These functions only ever run from their triggers. Keep them off the public
+-- REST RPC surface; triggers still fire regardless of EXECUTE grants.
+revoke execute on function public.handle_new_user() from anon, authenticated, public;
+revoke execute on function public.touch_updated_at() from anon, authenticated, public;

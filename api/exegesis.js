@@ -3,7 +3,7 @@
 
 export const config = { runtime: "edge" };
 
-const MODEL = process.env.ANTHROPIC_MODEL || "claude-opus-4-8";
+const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-4-6";
 const API_URL = "https://api.anthropic.com/v1/messages";
 
 const BASE_ROLE = `ROLE AND POSTURE

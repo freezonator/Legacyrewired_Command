@@ -39,8 +39,9 @@ pastoral application stay disciplined and honest to the manuscripts.
    `public/` statically and runs `api/` as functions).
 2. In **Project Settings → Environment Variables**, add:
    - `ANTHROPIC_API_KEY` — your Anthropic API key (required).
-   - `ANTHROPIC_MODEL` — optional, defaults to `claude-opus-4-8`. Set to
-     `claude-sonnet-4-6` for a faster, lower-cost option.
+   - `ANTHROPIC_MODEL` — optional, defaults to `claude-sonnet-4-6` (fast and
+     cost-effective). Set to `claude-opus-4-8` for the deepest original-language
+     and theological work at higher cost.
 3. Deploy. Open the URL on your phone and install it.
 
 ## Local notes

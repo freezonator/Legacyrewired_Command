@@ -278,6 +278,79 @@ textarea { resize: vertical; line-height: 1.5; }
   line-height: 1.5;
 }
 
+/* ---- Screens, auth, paywall, account, history ---- */
+.top-actions { display: flex; gap: 8px; align-items: center; }
+.center { text-align: center; }
+.screen-title { margin: 0 0 6px; font-size: 1.3rem; color: var(--navy); }
+.lede { margin: 0 0 16px; color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.92rem; }
+.spaced { margin-top: 14px; }
+input[type="email"] {
+  width: 100%; font-family: inherit; font-size: 1.02rem; color: var(--text);
+  background: #fffdfa; border: 1.5px solid var(--line); border-radius: 12px;
+  padding: 12px 13px; outline: none;
+}
+input[type="email"]:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(182,134,47,0.15); }
+.status.ok { color: #2e7d32; }
+
+.plans { display: flex; flex-direction: column; gap: 12px; margin: 8px 0 4px; }
+.plan {
+  position: relative; text-align: left; cursor: pointer;
+  background: #fffdfa; border: 2px solid var(--line); border-radius: 14px;
+  padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 2px;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.08s;
+}
+.plan:hover { border-color: var(--gold); }
+.plan:active { transform: translateY(1px); }
+.plan[data-plan="annual"] { border-color: var(--gold); box-shadow: 0 6px 18px rgba(182,134,47,0.14); }
+.plan:disabled { opacity: 0.6; cursor: progress; }
+.plan-badge {
+  position: absolute; top: -10px; right: 14px; background: var(--gold-2); color: #2a1f08;
+  font-family: system-ui, sans-serif; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.4px;
+  text-transform: uppercase; padding: 3px 9px; border-radius: 999px;
+}
+.plan-name { font-family: system-ui, sans-serif; font-weight: 700; font-size: 0.92rem; color: var(--navy); text-transform: uppercase; letter-spacing: 0.4px; }
+.plan-price { font-size: 1.5rem; color: var(--ink); font-weight: 600; }
+.plan-sub { font-family: system-ui, sans-serif; font-size: 0.82rem; color: var(--muted); }
+.paywall-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
+.link-btn { background: none; border: none; color: var(--gold); font-family: system-ui, sans-serif; font-size: 0.85rem; font-weight: 600; cursor: pointer; padding: 4px; }
+
+.account-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  flex-wrap: wrap; margin-bottom: 14px; padding: 4px 2px;
+}
+.acct-status { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.acct-status .muted { font-family: system-ui, sans-serif; font-size: 0.82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pill {
+  font-family: system-ui, sans-serif; font-size: 0.76rem; font-weight: 700;
+  padding: 5px 11px; border-radius: 999px; white-space: nowrap;
+  background: var(--parchment-2); color: var(--ink); border: 1px solid var(--line);
+}
+.pill.trial { background: #fdf3dc; color: #8a6a1f; border-color: #ecd9a6; }
+.pill.active { background: #e6f4ea; color: #2e7d32; border-color: #bfe2c8; }
+.acct-actions { display: flex; gap: 6px; }
+.chip {
+  background: #fffdfa; border: 1.5px solid var(--line); color: var(--ink);
+  font-family: system-ui, sans-serif; font-size: 0.8rem; font-weight: 600;
+  padding: 7px 12px; border-radius: 9px; cursor: pointer;
+}
+.chip:active { transform: translateY(1px); }
+
+.history-list { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+.history-item {
+  text-align: left; background: #fffdfa; border: 1.5px solid var(--line);
+  border-radius: 11px; padding: 12px 14px; cursor: pointer;
+  display: flex; flex-direction: column; gap: 3px; transition: border-color 0.15s;
+}
+.history-item:hover { border-color: var(--gold); }
+.hi-q { font-size: 1.02rem; color: var(--ink); }
+.hi-meta { font-family: system-ui, sans-serif; font-size: 0.78rem; color: var(--muted); }
+
+@media print {
+  .topbar, .foot, .account-bar, #studyCard, .result-actions, .status, #historyView, #installBtn { display: none !important; }
+  body, .wrap, .card { background: #fff !important; box-shadow: none !important; border: none !important; }
+  .output { font-size: 12pt; color: #000; }
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --parchment: #14110c;

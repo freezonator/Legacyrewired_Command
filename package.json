@@ -1,8 +1,9 @@
 {
   "name": "exegetes-desk",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Tradition-aware biblical exegesis tool for pastors. PWA frontend with a Claude-backed serverless function.",
+  "type": "module",
+  "description": "Tradition-aware biblical exegesis tool for pastors. PWA frontend with Claude-backed serverless functions, Supabase auth, saved history, and Stripe membership.",
   "scripts": {
     "icons": "python3 scripts/make_icons.py"
   },

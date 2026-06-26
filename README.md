@@ -23,26 +23,45 @@ pastoral application stay disciplined and honest to the manuscripts.
   iPhone and iPad, use Safari's Share menu then Add to Home Screen. It then opens
   full screen with its own icon like a native app.
 
+## Membership and accounts
+
+Pastors sign in with a magic link (no password). A 7-day free trial requires a card
+through Stripe Checkout and converts automatically to $8.99/month or $47/year unless
+cancelled. Every study is saved to the pastor's private history, which they can
+reopen, copy, print, or export as Markdown. Access is gated server-side: a study only
+runs while the membership is `trialing` or `active`.
+
+Full wiring instructions (Supabase, Stripe, Vercel env vars, the legacyrewired.com
+domain, and an end-to-end test with a Stripe test card) live in **`SETUP.md`**.
+
 ## Architecture
 
-- `public/` is a static, installable PWA (HTML, CSS, vanilla JS, a service worker,
-  a web manifest, and generated icons). No build step, no framework.
-- `api/exegesis.js` is a Vercel Edge Function. It holds the exegete instructions,
-  injects the pastor's declared tradition and chosen translation, calls the Claude
-  Messages API with streaming, and re-streams the text to the browser.
-- The Anthropic API key lives only on the server as an environment variable. It is
-  never shipped to the browser.
+- `public/` is an installable PWA (HTML, CSS, vanilla JS, a service worker, a web
+  manifest, and generated icons). No build step, no framework. It loads the Supabase
+  JS client from a CDN for auth.
+- `api/` holds Vercel Edge Functions:
+  - `exegesis.js` runs the exegete brief through Claude with streaming, gated by the
+    membership check.
+  - `config.js` serves the public config (Supabase URL/anon key, price IDs) to the
+    browser from environment variables.
+  - `checkout.js` and `portal.js` create Stripe Checkout and Billing Portal sessions.
+  - `stripe-webhook.js` verifies Stripe signatures with Web Crypto and syncs each
+    subscription's state onto the user's profile.
+  - `_supa.js` and `_stripe.js` are shared helpers (the `_` prefix keeps them off the
+    public routes). Stripe is called over its REST API with `fetch`, so the functions
+    carry no npm dependency.
+- `supabase/schema.sql` defines the `profiles` and `studies` tables, row-level
+  security, and the signup trigger.
+- All secrets (Anthropic, Supabase service role, Stripe secret + webhook) live only on
+  the server as environment variables and never reach the browser.
 
-## Deploy on Vercel
+## Deploy
 
-1. Import this repository into Vercel (no framework preset needed; it serves
-   `public/` statically and runs `api/` as functions).
-2. In **Project Settings → Environment Variables**, add:
-   - `ANTHROPIC_API_KEY` — your Anthropic API key (required).
-   - `ANTHROPIC_MODEL` — optional, defaults to `claude-sonnet-4-6` (fast and
-     cost-effective). Set to `claude-opus-4-8` for the deepest original-language
-     and theological work at higher cost.
-3. Deploy. Open the URL on your phone and install it.
+See **`SETUP.md`** for the step-by-step. In short: import the repo into Vercel, set
+the environment variables from `.env.example`, run `supabase/schema.sql` on the
+Supabase project, create the Stripe products and webhook, and add the domain.
+`ANTHROPIC_MODEL` defaults to `claude-sonnet-4-6`; set it to `claude-opus-4-8` for the
+deepest work at higher cost.
 
 ## Local notes
 

@@ -1,5 +1,8 @@
 // Edge function: streams an exegesis or theme study from Claude.
 // Requires the ANTHROPIC_API_KEY environment variable (set in Vercel project settings).
+// Gated: the caller must be a signed-in member with an active trial or subscription.
+
+import { getUser, getProfile, hasAccess, bearer } from "./_supa.js";
 
 export const config = { runtime: "edge" };
 
@@ -125,6 +128,18 @@ export default async function handler(req) {
   }
   if (!process.env.ANTHROPIC_API_KEY) {
     return json({ error: "Server is missing ANTHROPIC_API_KEY. Set it in the Vercel project settings." }, 500);
+  }
+
+  // Authentication and membership gate.
+  if (process.env.SUPABASE_URL) {
+    const user = await getUser(bearer(req));
+    if (!user || !user.id) {
+      return json({ error: "Please sign in to run a study.", code: "auth" }, 401);
+    }
+    const profile = await getProfile(user.id);
+    if (!hasAccess(profile)) {
+      return json({ error: "Your trial or membership is not active. Start your membership to run studies.", code: "subscribe" }, 402);
+    }
   }
 
   let payload;

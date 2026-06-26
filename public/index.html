@@ -23,105 +23,188 @@
         <p>Honest exegesis, through your tradition</p>
       </div>
     </div>
-    <button id="installBtn" class="install-btn" hidden>Install app</button>
+    <div class="top-actions">
+      <button id="installBtn" class="install-btn" hidden>Install app</button>
+    </div>
   </header>
 
   <main class="wrap">
-    <section class="card">
-      <div class="tradition-block">
-        <label for="tradition">Your tradition <span class="muted">(the lens for application)</span></label>
-        <input id="tradition" type="text" list="traditions" autocomplete="off"
-          placeholder="e.g. Southern Baptist, Reformed Presbyterian, PAOC Pentecostal, Anglican evangelical" />
-        <datalist id="traditions">
-          <option value="Southern Baptist"></option>
-          <option value="Reformed Presbyterian"></option>
-          <option value="Christian Reformed"></option>
-          <option value="Lutheran (LCMS)"></option>
-          <option value="Lutheran (ELCA)"></option>
-          <option value="Anglican (evangelical)"></option>
-          <option value="Anglican (Anglo-Catholic)"></option>
-          <option value="Roman Catholic"></option>
-          <option value="Eastern Orthodox"></option>
-          <option value="Free Methodist"></option>
-          <option value="Wesleyan"></option>
-          <option value="United Methodist"></option>
-          <option value="Pentecostal (PAOC)"></option>
-          <option value="Pentecostal (Assemblies of God)"></option>
-          <option value="Foursquare"></option>
-          <option value="Vineyard"></option>
-          <option value="Calvary Chapel"></option>
-          <option value="Mennonite"></option>
-          <option value="Christian and Missionary Alliance"></option>
-          <option value="Salvation Army"></option>
-          <option value="Non-denominational evangelical"></option>
-          <option value="Charismatic"></option>
-        </datalist>
-        <details class="statement">
-          <summary>Or paste a statement of faith / church covenant</summary>
-          <textarea id="statement" rows="4" placeholder="Paste your doctrinal distinctives or covenant here. It becomes the lens for all application work."></textarea>
-        </details>
+
+    <!-- Loading -->
+    <section id="screen-loading" class="card center">
+      <p class="muted">Opening the desk...</p>
+    </section>
+
+    <!-- Signed out: magic-link sign in / sign up -->
+    <section id="screen-auth" class="card" hidden>
+      <h2 class="screen-title">Sign in to your desk</h2>
+      <p class="lede">Enter your email and we will send you a one-tap sign-in link. No password to remember.</p>
+      <label for="email">Email</label>
+      <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@church.org" />
+
+      <label for="referral" class="spaced">Where did you hear about this?</label>
+      <select id="referral">
+        <option value="" selected disabled>Choose one</option>
+        <option>A friend or pastor</option>
+        <option>Searching for sermon-prep help</option>
+        <option>Social media</option>
+        <option>legacyrewired.com</option>
+        <option>A podcast</option>
+        <option>A conference or event</option>
+        <option value="Other">Other</option>
+      </select>
+      <input id="referralOther" type="text" placeholder="Tell us where" hidden />
+
+      <button id="magicBtn" class="run-btn spaced">Email me a sign-in link</button>
+      <p id="authMsg" class="status"></p>
+      <p class="disclaimer">New here? The same step creates your account and starts your free trial.</p>
+    </section>
+
+    <!-- Signed in but no active membership -->
+    <section id="screen-paywall" hidden>
+      <div class="card">
+        <h2 class="screen-title">Start your membership</h2>
+        <p class="lede">Seven days free, then keep full access to the exegete. Cancel anytime from your account. You will not be charged until the trial ends.</p>
+        <div class="plans">
+          <button class="plan" data-plan="annual">
+            <span class="plan-badge">Best value</span>
+            <span class="plan-name">Annual</span>
+            <span class="plan-price" id="annualPrice">$47 / year</span>
+            <span class="plan-sub">Two months free vs monthly</span>
+          </button>
+          <button class="plan" data-plan="monthly">
+            <span class="plan-name">Monthly</span>
+            <span class="plan-price" id="monthlyPrice">$8.99 / month</span>
+            <span class="plan-sub">Flexible, cancel anytime</span>
+          </button>
+        </div>
+        <p id="payMsg" class="status"></p>
+        <div class="paywall-foot">
+          <span class="muted" id="paywallEmail"></span>
+          <button id="signOutPaywall" class="link-btn">Sign out</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signed in with access: the tool -->
+    <div id="screen-app" hidden>
+      <div class="account-bar">
+        <div class="acct-status">
+          <span id="statusPill" class="pill">&nbsp;</span>
+          <span id="acctEmail" class="muted"></span>
+        </div>
+        <div class="acct-actions">
+          <button id="historyBtn" class="chip">History</button>
+          <button id="manageBtn" class="chip">Billing</button>
+          <button id="signOutBtn" class="chip">Sign out</button>
+        </div>
       </div>
 
-      <div class="tabs" role="tablist">
-        <button class="tab active" id="tab-passage" role="tab" aria-selected="true" data-mode="passage">Study a passage</button>
-        <button class="tab" id="tab-theme" role="tab" aria-selected="false" data-mode="theme">Trace a theme</button>
-      </div>
+      <section class="card" id="studyCard">
+        <div class="tradition-block">
+          <label for="tradition">Your tradition <span class="muted">(the lens for application)</span></label>
+          <input id="tradition" type="text" list="traditions" autocomplete="off"
+            placeholder="e.g. Southern Baptist, Reformed Presbyterian, PAOC Pentecostal, Anglican evangelical" />
+          <datalist id="traditions">
+            <option value="Southern Baptist"></option>
+            <option value="Reformed Presbyterian"></option>
+            <option value="Christian Reformed"></option>
+            <option value="Lutheran (LCMS)"></option>
+            <option value="Lutheran (ELCA)"></option>
+            <option value="Anglican (evangelical)"></option>
+            <option value="Anglican (Anglo-Catholic)"></option>
+            <option value="Roman Catholic"></option>
+            <option value="Eastern Orthodox"></option>
+            <option value="Free Methodist"></option>
+            <option value="Wesleyan"></option>
+            <option value="United Methodist"></option>
+            <option value="Pentecostal (PAOC)"></option>
+            <option value="Pentecostal (Assemblies of God)"></option>
+            <option value="Foursquare"></option>
+            <option value="Vineyard"></option>
+            <option value="Calvary Chapel"></option>
+            <option value="Mennonite"></option>
+            <option value="Christian and Missionary Alliance"></option>
+            <option value="Salvation Army"></option>
+            <option value="Non-denominational evangelical"></option>
+            <option value="Charismatic"></option>
+          </datalist>
+          <details class="statement">
+            <summary>Or paste a statement of faith / church covenant</summary>
+            <textarea id="statement" rows="4" placeholder="Paste your doctrinal distinctives or covenant here. It becomes the lens for all application work."></textarea>
+          </details>
+        </div>
 
-      <div class="panel" id="panel-passage">
-        <label for="passage">Scripture reference</label>
-        <input id="passage" type="text" autocomplete="off"
-          placeholder="e.g. Ephesians 2:8-10" />
-        <div class="row">
-          <div class="field">
-            <label for="translation">Anchor translation</label>
-            <select id="translation">
-              <option value="NASB" selected>NASB (default)</option>
-              <option value="ESV">ESV</option>
-              <option value="NIV">NIV</option>
-              <option value="KJV">KJV</option>
-              <option value="NKJV">NKJV</option>
-              <option value="CSB">CSB</option>
-              <option value="NRSV">NRSV</option>
-              <option value="RSV">RSV</option>
-            </select>
+        <div class="tabs" role="tablist">
+          <button class="tab active" role="tab" aria-selected="true" data-mode="passage">Study a passage</button>
+          <button class="tab" role="tab" aria-selected="false" data-mode="theme">Trace a theme</button>
+        </div>
+
+        <div class="panel" id="panel-passage">
+          <label for="passage">Scripture reference</label>
+          <input id="passage" type="text" autocomplete="off" placeholder="e.g. Ephesians 2:8-10" />
+          <div class="row">
+            <div class="field">
+              <label for="translation">Anchor translation</label>
+              <select id="translation">
+                <option value="NASB" selected>NASB (default)</option>
+                <option value="ESV">ESV</option>
+                <option value="NIV">NIV</option>
+                <option value="KJV">KJV</option>
+                <option value="NKJV">NKJV</option>
+                <option value="CSB">CSB</option>
+                <option value="NRSV">NRSV</option>
+                <option value="RSV">RSV</option>
+              </select>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="panel" id="panel-theme" hidden>
-        <label for="theme">Theme to trace across the canon</label>
-        <input id="theme" type="text" autocomplete="off"
-          placeholder="e.g. the role of women, the kingdom of God, justification" />
-        <p class="hint">Traced from the Torah through the Prophets and into the New Testament.</p>
-      </div>
-
-      <label for="notes" class="notes-label">Notes for the exegete <span class="muted">(optional)</span></label>
-      <input id="notes" type="text" autocomplete="off" placeholder="e.g. preaching this to a grieving congregation, or run the full pericope" />
-
-      <button id="runBtn" class="run-btn">Run the study</button>
-      <p class="disclaimer">A study tool, not a substitute for the pastor's own prayerful work in the text.</p>
-    </section>
-
-    <section class="card result-card" id="resultCard" hidden>
-      <div class="result-head">
-        <div>
-          <h2 id="resultTitle">Working...</h2>
-          <p id="resultMeta" class="muted"></p>
+        <div class="panel" id="panel-theme" hidden>
+          <label for="theme">Theme to trace across the canon</label>
+          <input id="theme" type="text" autocomplete="off" placeholder="e.g. the role of women, the kingdom of God, justification" />
+          <p class="hint">Traced from the Torah through the Prophets and into the New Testament.</p>
         </div>
-        <div class="result-actions">
-          <button id="copyBtn" class="ghost-btn" title="Copy as text">Copy</button>
-          <button id="stopBtn" class="ghost-btn" hidden>Stop</button>
+
+        <label for="notes" class="notes-label">Notes for the exegete <span class="muted">(optional)</span></label>
+        <input id="notes" type="text" autocomplete="off" placeholder="e.g. preaching this to a grieving congregation, or run the full pericope" />
+
+        <button id="runBtn" class="run-btn">Run the study</button>
+        <p class="disclaimer">A study tool, not a substitute for the pastor's own prayerful work in the text.</p>
+      </section>
+
+      <section class="card result-card" id="resultCard" hidden>
+        <div class="result-head">
+          <div>
+            <h2 id="resultTitle">Working...</h2>
+            <p id="resultMeta" class="muted"></p>
+          </div>
+          <div class="result-actions">
+            <button id="copyBtn" class="ghost-btn" title="Copy as text">Copy</button>
+            <button id="printBtn" class="ghost-btn" title="Print or save as PDF">Print</button>
+            <button id="exportBtn" class="ghost-btn" title="Download as Markdown">Export</button>
+            <button id="stopBtn" class="ghost-btn" hidden>Stop</button>
+          </div>
         </div>
-      </div>
-      <div id="status" class="status"></div>
-      <article id="output" class="output"></article>
-    </section>
+        <div id="status" class="status"></div>
+        <article id="output" class="output"></article>
+      </section>
+
+      <section class="card" id="historyView" hidden>
+        <div class="result-head">
+          <h2>Your saved studies</h2>
+          <button id="closeHistory" class="ghost-btn">Close</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </div>
   </main>
 
   <footer class="foot">
     <p>Sources weighed: BDAG, BDB, HALOT, Thayer's, Trench, NA28 and BHS, the Septuagint, the patristics, and the confessions of the traditions.</p>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/app.js"></script>
 </body>
 </html>

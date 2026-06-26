@@ -1,6 +1,6 @@
 // Service worker: cache the app shell so the tool opens instantly and works
 // offline up to the point of asking for a new study. API calls are never cached.
-const CACHE = "exegete-shell-v1";
+const CACHE = "exegete-shell-v2";
 const SHELL = [
   "/",
   "/index.html",

@@ -1,0 +1,12 @@
+{
+  "name": "exegetes-desk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tradition-aware biblical exegesis tool for pastors. PWA frontend with a Claude-backed serverless function.",
+  "scripts": {
+    "icons": "python3 scripts/make_icons.py"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

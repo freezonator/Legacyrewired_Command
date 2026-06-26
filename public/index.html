@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>The Exegete's Desk</title>
+  <meta name="description" content="Rigorous, tradition-aware biblical exegesis for pastors. Study a passage or trace a theme across the whole canon." />
+  <meta name="theme-color" content="#0f1a33" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Exegete's Desk" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/icons/icon-192.png" alt="" class="brand-mark" width="34" height="34" />
+      <div class="brand-text">
+        <h1>The Exegete's Desk</h1>
+        <p>Honest exegesis, through your tradition</p>
+      </div>
+    </div>
+    <button id="installBtn" class="install-btn" hidden>Install app</button>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="tradition-block">
+        <label for="tradition">Your tradition <span class="muted">(the lens for application)</span></label>
+        <input id="tradition" type="text" list="traditions" autocomplete="off"
+          placeholder="e.g. Southern Baptist, Reformed Presbyterian, PAOC Pentecostal, Anglican evangelical" />
+        <datalist id="traditions">
+          <option value="Southern Baptist"></option>
+          <option value="Reformed Presbyterian"></option>
+          <option value="Christian Reformed"></option>
+          <option value="Lutheran (LCMS)"></option>
+          <option value="Lutheran (ELCA)"></option>
+          <option value="Anglican (evangelical)"></option>
+          <option value="Anglican (Anglo-Catholic)"></option>
+          <option value="Roman Catholic"></option>
+          <option value="Eastern Orthodox"></option>
+          <option value="Free Methodist"></option>
+          <option value="Wesleyan"></option>
+          <option value="United Methodist"></option>
+          <option value="Pentecostal (PAOC)"></option>
+          <option value="Pentecostal (Assemblies of God)"></option>
+          <option value="Foursquare"></option>
+          <option value="Vineyard"></option>
+          <option value="Calvary Chapel"></option>
+          <option value="Mennonite"></option>
+          <option value="Christian and Missionary Alliance"></option>
+          <option value="Salvation Army"></option>
+          <option value="Non-denominational evangelical"></option>
+          <option value="Charismatic"></option>
+        </datalist>
+        <details class="statement">
+          <summary>Or paste a statement of faith / church covenant</summary>
+          <textarea id="statement" rows="4" placeholder="Paste your doctrinal distinctives or covenant here. It becomes the lens for all application work."></textarea>
+        </details>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" id="tab-passage" role="tab" aria-selected="true" data-mode="passage">Study a passage</button>
+        <button class="tab" id="tab-theme" role="tab" aria-selected="false" data-mode="theme">Trace a theme</button>
+      </div>
+
+      <div class="panel" id="panel-passage">
+        <label for="passage">Scripture reference</label>
+        <input id="passage" type="text" autocomplete="off"
+          placeholder="e.g. Ephesians 2:8-10" />
+        <div class="row">
+          <div class="field">
+            <label for="translation">Anchor translation</label>
+            <select id="translation">
+              <option value="NASB" selected>NASB (default)</option>
+              <option value="ESV">ESV</option>
+              <option value="NIV">NIV</option>
+              <option value="KJV">KJV</option>
+              <option value="NKJV">NKJV</option>
+              <option value="CSB">CSB</option>
+              <option value="NRSV">NRSV</option>
+              <option value="RSV">RSV</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-theme" hidden>
+        <label for="theme">Theme to trace across the canon</label>
+        <input id="theme" type="text" autocomplete="off"
+          placeholder="e.g. the role of women, the kingdom of God, justification" />
+        <p class="hint">Traced from the Torah through the Prophets and into the New Testament.</p>
+      </div>
+
+      <label for="notes" class="notes-label">Notes for the exegete <span class="muted">(optional)</span></label>
+      <input id="notes" type="text" autocomplete="off" placeholder="e.g. preaching this to a grieving congregation, or run the full pericope" />
+
+      <button id="runBtn" class="run-btn">Run the study</button>
+      <p class="disclaimer">A study tool, not a substitute for the pastor's own prayerful work in the text.</p>
+    </section>
+
+    <section class="card result-card" id="resultCard" hidden>
+      <div class="result-head">
+        <div>
+          <h2 id="resultTitle">Working...</h2>
+          <p id="resultMeta" class="muted"></p>
+        </div>
+        <div class="result-actions">
+          <button id="copyBtn" class="ghost-btn" title="Copy as text">Copy</button>
+          <button id="stopBtn" class="ghost-btn" hidden>Stop</button>
+        </div>
+      </div>
+      <div id="status" class="status"></div>
+      <article id="output" class="output"></article>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Sources weighed: BDAG, BDB, HALOT, Thayer's, Trench, NA28 and BHS, the Septuagint, the patristics, and the confessions of the traditions.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

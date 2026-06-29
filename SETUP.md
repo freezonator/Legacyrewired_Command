@@ -10,6 +10,31 @@ because it needs your login or a payment method. Everything else is already in c
 
 ---
 
+## Already done for you
+
+- **Supabase project `exegetes-desk`** created and the schema applied (tables,
+  row-level security, signup trigger, hardened functions, zero security advisories).
+- **Stripe live products created** on your account (Christopher Friesen):
+  - Product: "The Exegete's Desk Membership" (`prod_UnOjuCi1oXH4xR`)
+  - Monthly $8.99 USD: `price_1TnnvtGD4z68Wmr7mV5HyjqH`
+  - Annual $47 USD: `price_1Tnnw1GD4z68Wmr722qOQien`
+
+### Ready-to-paste environment values
+
+```
+SUPABASE_URL=https://khusyywwlyjwovitckry.supabase.co
+SUPABASE_ANON_KEY=sb_publishable_wLAjwr_nGc2gaHbLVUsjAA_gDeAoX5k
+STRIPE_PRICE_MONTHLY=price_1TnnvtGD4z68Wmr7mV5HyjqH
+STRIPE_PRICE_ANNUAL=price_1Tnnw1GD4z68Wmr722qOQien
+TRIAL_DAYS=7
+```
+
+You still need to add three secrets you copy from dashboards:
+`SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_SECRET_KEY` (`sk_live_...`), `STRIPE_WEBHOOK_SECRET`,
+plus your `ANTHROPIC_API_KEY`.
+
+---
+
 ## 1. Supabase project and database
 
 1. **(you)** Upgrade the Supabase org to Pro so a dedicated project can be created
@@ -31,25 +56,32 @@ because it needs your login or a payment method. Everything else is already in c
 4. Copy these into Vercel later (step 4): **Project URL**, **anon/publishable key**,
    and **service_role key** (Settings → API).
 
-## 2. Stripe membership (test mode first)
+## 2. Stripe membership (LIVE products already created)
 
-Do this in Stripe **test mode** (toggle in the dashboard) so you can run fake cards
-end to end before charging anyone.
+The product and both prices already exist in your **live** account (IDs above), and
+the 7-day trial is applied automatically at checkout via `TRIAL_DAYS`. Two steps remain:
 
-1. **(you)** Products → **Add product**: name it "The Exegete's Desk Membership".
-   Add two recurring prices to it:
-   - **$8.99 USD / month** → copy its price ID (`price_...`) → `STRIPE_PRICE_MONTHLY`.
-   - **$47 USD / year** → copy its price ID → `STRIPE_PRICE_ANNUAL`.
-   The 7-day trial is applied automatically at checkout (set in code via `TRIAL_DAYS`),
-   so you do not configure a trial on the price itself.
-2. **(you)** Developers → **API keys**: copy the **test secret key** (`sk_test_...`)
+1. **(you)** Developers → **API keys**: copy the **live secret key** (`sk_live_...`)
    → `STRIPE_SECRET_KEY`.
-3. **(you)** After the first Vercel deploy (step 4), Developers → **Webhooks** →
+2. **(you)** After the first Vercel deploy (step 3), Developers → **Webhooks** →
    **Add endpoint**:
-   - URL: `https://YOUR-VERCEL-URL/api/stripe-webhook`
+   - URL: `https://legacyrewired.com/api/stripe-webhook` (use your actual final URL;
+     if you launch on the vercel.app domain or a subdomain first, use that instead).
    - Events: `checkout.session.completed`, `customer.subscription.created`,
      `customer.subscription.updated`, `customer.subscription.deleted`.
    - Copy the **Signing secret** (`whsec_...`) → `STRIPE_WEBHOOK_SECRET`, then redeploy.
+
+The app also reconciles a subscription directly from Stripe right after checkout
+(`/api/sync`), so a new member is activated even before the webhook is in place. The
+webhook is what keeps things correct afterward (renewals, cancellations, card failures),
+so do add it.
+
+### A note on test vs live
+
+These are live prices, so end-to-end testing uses a real card. To rehearse safely
+without charging yourself, either use a small amount and refund it, or flip the Stripe
+dashboard to **test mode**, recreate the same two prices there, and use test key +
+test price IDs in a Vercel preview environment with card `4242 4242 4242 4242`.
 
 ## 3. Deploy on Vercel
 

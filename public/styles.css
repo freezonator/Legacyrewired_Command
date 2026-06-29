@@ -311,7 +311,8 @@ input[type="email"]:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgb
 .plan-name { font-family: system-ui, sans-serif; font-weight: 700; font-size: 0.92rem; color: var(--navy); text-transform: uppercase; letter-spacing: 0.4px; }
 .plan-price { font-size: 1.5rem; color: var(--ink); font-weight: 600; }
 .plan-sub { font-family: system-ui, sans-serif; font-size: 0.82rem; color: var(--muted); }
-.paywall-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
+.paywall-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; gap: 10px; flex-wrap: wrap; }
+.paywall-links { display: flex; gap: 14px; }
 .link-btn { background: none; border: none; color: var(--gold); font-family: system-ui, sans-serif; font-size: 0.85rem; font-weight: 600; cursor: pointer; padding: 4px; }
 
 .account-bar {

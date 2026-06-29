@@ -68,11 +68,13 @@ async function route() {
     return;
   }
 
-  // Returning from Stripe checkout: poll briefly while the webhook lands.
+  // Returning from Stripe checkout: reconcile straight from Stripe (does not
+  // depend on the webhook), then fall back to a short poll if needed.
   if (params.get("checkout") === "success") {
     showScreen("loading");
     $("screen-loading").querySelector("p").textContent = "Confirming your membership...";
-    await waitForAccess(8);
+    try { await authedFetch("/api/sync", { method: "POST", body: "{}" }); } catch (_) {}
+    await waitForAccess(6);
     history.replaceState({}, "", "/");
   }
 
@@ -172,6 +174,15 @@ function enterPaywall() {
     btn.onclick = () => startCheckout(btn.dataset.plan);
   });
   $("signOutPaywall").onclick = signOut;
+  $("refreshStatus").onclick = async () => {
+    const msg = $("payMsg");
+    msg.className = "status";
+    msg.textContent = "Checking with Stripe...";
+    try { await authedFetch("/api/sync", { method: "POST", body: "{}" }); } catch (_) {}
+    await loadProfile();
+    if (hasAccess()) enterApp();
+    else { msg.className = "status error"; msg.textContent = "No active membership found yet. If you just paid, give it a few seconds and try again."; }
+  };
 }
 
 async function startCheckout(plan) {

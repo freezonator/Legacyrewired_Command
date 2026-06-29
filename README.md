@@ -45,8 +45,10 @@ domain, and an end-to-end test with a Stripe test card) live in **`SETUP.md`**.
   - `config.js` serves the public config (Supabase URL/anon key, price IDs) to the
     browser from environment variables.
   - `checkout.js` and `portal.js` create Stripe Checkout and Billing Portal sessions.
+  - `sync.js` reconciles a subscription straight from Stripe after checkout, so a new
+    member activates even before the webhook fires.
   - `stripe-webhook.js` verifies Stripe signatures with Web Crypto and syncs each
-    subscription's state onto the user's profile.
+    subscription's state onto the user's profile for the ongoing lifecycle.
   - `_supa.js` and `_stripe.js` are shared helpers (the `_` prefix keeps them off the
     public routes). Stripe is called over its REST API with `fetch`, so the functions
     carry no npm dependency.
